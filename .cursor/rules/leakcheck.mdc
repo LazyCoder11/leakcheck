@@ -1,0 +1,14 @@
+---
+description: Never hardcode API keys or secrets; scan with leakcheck before committing
+globs:
+alwaysApply: true
+---
+
+# Secret Hygiene Rule (leakcheck)
+
+- **Never hardcode API keys, tokens, passwords, private keys, or connection strings** in source files, tests, or configs.
+- Store real secrets in `.env` (verified in `.gitignore`) and read them via `process.env.KEY_NAME` (or the language's environment variable API).
+- Use placeholder strings only in `.env.example` or clearly marked non-secret mocks.
+- **Always run the scanner before committing**:
+  - Run `npx @lazycoder11/leakcheck --staged` (or use the `scan_staged` / `scan_file` MCP tools).
+  - If a leak is flagged, run `npx @lazycoder11/leakcheck --fix` to move it into `.env` and swap in `process.env.X`.

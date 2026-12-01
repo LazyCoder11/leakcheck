@@ -1,30 +1,49 @@
 {
-  "name": "@lazycoder20/env-scanner",
-  "version": "1.0.1",
-  "description": "Lightweight npx tool that scans staged git changes for accidentally committed API keys or secrets before you push.",
+  "name": "@lazycoder11/leakcheck",
+  "version": "1.1.0",
+  "description": "Fast, zero-dependency secret scanner for git pre-commit hooks, CI, and AI coding agents.",
   "main": "dist/index.js",
   "type": "module",
   "bin": {
-    "env-scanner": "dist/cli.js",
-    "secret-scanner": "dist/cli.js"
+    "leakcheck": "dist/cli.js"
   },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
   "scripts": {
     "build": "tsc",
     "start": "node dist/cli.js",
-    "test": "node dist/cli.js --all"
+    "test": "tsc -p tsconfig.test.json && node --test dist-test/tests/*.test.js",
+    "audit:self": "node dist/cli.js --all",
+    "prepublishOnly": "npm run build && npm test"
   },
   "keywords": [
-    "git",
-    "pre-commit",
     "secrets",
-    "api-keys",
+    "git-hooks",
     "security",
-    "scanner",
-    "env-leak",
-    "npx"
+    "cli",
+    "ai",
+    "secret-scanner",
+    "pre-commit",
+    "sarif",
+    "mcp",
+    "claude-code"
   ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/LazyCoder11/leakcheck.git"
+  },
+  "bugs": {
+    "url": "https://github.com/LazyCoder11/leakcheck/issues"
+  },
+  "homepage": "https://github.com/LazyCoder11/leakcheck#readme",
   "author": "LazyCoder11",
   "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
   "devDependencies": {
     "@types/node": "^20.11.0",
     "typescript": "^5.3.3"

@@ -9,7 +9,7 @@ export const BUILTIN_PATTERNS: SecretPattern[] = [
     name: 'AWS Access Key ID',
     category: 'cloud',
     severity: 'CRITICAL',
-    regex: /\b(AKIA|ASIA|ABIA|ACCA)[0-9A-Z]{16}\b/g,
+    regex: /\b(?:AKIA|ASIA|ABIA|ACCA)[0-9A-Z]{16}\b/g,
     description: 'AWS IAM user or temporary credentials access key.'
   },
   {
@@ -90,8 +90,8 @@ export const BUILTIN_PATTERNS: SecretPattern[] = [
     name: 'Linode Personal Access Token',
     category: 'cloud',
     severity: 'HIGH',
-    regex: /\b[a-f0-9]{64}\b/g,
-    entropyThreshold: 4.8,
+    regex: /(?:linode_token|linode_access_token|LINODE_TOKEN|LINODE_API_TOKEN)\s*[:=]\s*["']([a-f0-9]{64})["']/gi,
+    entropyThreshold: 3.4,
     description: 'Linode API access token.'
   },
   {
@@ -139,8 +139,8 @@ export const BUILTIN_PATTERNS: SecretPattern[] = [
     name: 'Cloudflare API Token',
     category: 'cloud',
     severity: 'HIGH',
-    regex: /\b[a-zA-Z0-9_-]{40}\b/g,
-    entropyThreshold: 4.9,
+    regex: /(?:cloudflare_api_token|cloudflare_token|CLOUDFLARE_API_TOKEN|CF_API_TOKEN)\s*[:=]\s*["']([a-zA-Z0-9_-]{40})["']/gi,
+    entropyThreshold: 4.2,
     description: 'Cloudflare Scoped API Token.'
   },
   {
@@ -160,7 +160,8 @@ export const BUILTIN_PATTERNS: SecretPattern[] = [
     name: 'OpenAI Secret Key',
     category: 'ai',
     severity: 'CRITICAL',
-    regex: /\bsk-(?:proj-|svcacct-|admin-)?[a-zA-Z0-9_-]{32,64}\b/g,
+    regex: /\bsk-(?:proj-|svcacct-|admin-)[a-zA-Z0-9_-]{32,160}\b|\bsk-[a-zA-Z0-9]{20}T3BlbkFJ[a-zA-Z0-9]{20}\b/g,
+    entropyThreshold: 3.5,
     description: 'OpenAI API project or account secret key.'
   },
   {
@@ -208,8 +209,7 @@ export const BUILTIN_PATTERNS: SecretPattern[] = [
     name: 'Pinecone Vector DB API Key',
     category: 'ai',
     severity: 'CRITICAL',
-    regex: /\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b/gi,
-    entropyThreshold: 4.0,
+    regex: /(?:pinecone_api_key|PINECONE_API_KEY|pinecone_key)\s*[:=]\s*["']([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}|pcsk_[a-zA-Z0-9_]{50,80})["']/gi,
     description: 'Pinecone Vector Database API Key.'
   },
   {
@@ -265,7 +265,8 @@ export const BUILTIN_PATTERNS: SecretPattern[] = [
     name: 'Stability AI API Key',
     category: 'ai',
     severity: 'CRITICAL',
-    regex: /\bsk-[a-zA-Z0-9]{48}\b/g,
+    regex: /\bsk-(?!ant-|proj-|svcacct-|admin-)[a-zA-Z0-9]{48}\b/g,
+    entropyThreshold: 4.2,
     description: 'Stability AI image generation API key.'
   },
   {
@@ -285,15 +286,15 @@ export const BUILTIN_PATTERNS: SecretPattern[] = [
     name: 'Stripe Secret API Key',
     category: 'payment',
     severity: 'CRITICAL',
-    regex: /\b(?:sk|rk)_live_[0-9a-zA-Z]{24,99}\b/g,
-    description: 'Live Stripe API secret key for payment processing.'
+    regex: /\bsk_(?:live|test)_[0-9a-zA-Z]{24,99}\b/g,
+    description: 'Stripe API secret key for payment processing.'
   },
   {
     id: 'stripe-restricted-key',
     name: 'Stripe Restricted API Key',
     category: 'payment',
     severity: 'CRITICAL',
-    regex: /\brk_live_[0-9a-zA-Z]{24,99}\b/g,
+    regex: /\brk_(?:live|test)_[0-9a-zA-Z]{24,99}\b/g,
     description: 'Stripe Restricted API key.'
   },
   {
@@ -310,6 +311,7 @@ export const BUILTIN_PATTERNS: SecretPattern[] = [
     category: 'payment',
     severity: 'CRITICAL',
     regex: /\bE[A-Za-z0-9_-]{79}\b/g,
+    entropyThreshold: 4.2,
     description: 'PayPal REST API application client secret.'
   },
   {
@@ -401,8 +403,8 @@ export const BUILTIN_PATTERNS: SecretPattern[] = [
     name: 'GitHub Personal Access Token',
     category: 'vcs',
     severity: 'CRITICAL',
-    regex: /\b(?:ghp|gho|ghu|ghs|ghr)_[a-zA-Z0-9]{36}\b/g,
-    description: 'GitHub Personal Access Token or OAuth token.'
+    regex: /\b(?:ghp|ghu|ghr)_[a-zA-Z0-9]{36}\b/g,
+    description: 'GitHub Personal Access Token or refresh token.'
   },
   {
     id: 'github-fine-grained-token',
@@ -542,6 +544,7 @@ export const BUILTIN_PATTERNS: SecretPattern[] = [
     category: 'messaging',
     severity: 'CRITICAL',
     regex: /\b[MNO][a-zA-Z0-9_-]{23,25}\.[a-zA-Z0-9_-]{6}\.[a-zA-Z0-9_-]{27,38}\b/g,
+    entropyThreshold: 4.2,
     description: 'Discord Bot authorization token.'
   },
   {
@@ -566,6 +569,7 @@ export const BUILTIN_PATTERNS: SecretPattern[] = [
     category: 'messaging',
     severity: 'HIGH',
     regex: /\bSK[0-9a-fA-F]{32}\b/g,
+    entropyThreshold: 3.3,
     description: 'Twilio API SID Key.'
   },
   {
@@ -597,8 +601,7 @@ export const BUILTIN_PATTERNS: SecretPattern[] = [
     name: 'Postmark Server Token',
     category: 'messaging',
     severity: 'HIGH',
-    regex: /\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b/gi,
-    entropyThreshold: 4.1,
+    regex: /(?:postmark_server_token|POSTMARK_SERVER_TOKEN|POSTMARK_API_TOKEN|postmark_token)\s*[:=]\s*["']([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})["']/gi,
     description: 'Postmark transactional email server API token.'
   },
   {
@@ -666,8 +669,7 @@ export const BUILTIN_PATTERNS: SecretPattern[] = [
     name: 'Heroku API Key',
     category: 'paas',
     severity: 'CRITICAL',
-    regex: /\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b/gi,
-    entropyThreshold: 4.1,
+    regex: /(?:heroku_api_key|HEROKU_API_KEY|heroku_token)\s*[:=]\s*["']([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})["']/gi,
     description: 'Heroku Platform API key.'
   },
   {
@@ -675,8 +677,8 @@ export const BUILTIN_PATTERNS: SecretPattern[] = [
     name: 'DataDog API Key',
     category: 'paas',
     severity: 'HIGH',
-    regex: /\b[a-f0-9]{32}\b/g,
-    entropyThreshold: 4.6,
+    regex: /(?:datadog_api_key|DD_API_KEY|DATADOG_API_KEY)\s*[:=]\s*["']([a-f0-9]{32})["']/gi,
+    entropyThreshold: 3.3,
     description: 'DataDog monitoring ingestion API key.'
   },
   {
@@ -684,8 +686,8 @@ export const BUILTIN_PATTERNS: SecretPattern[] = [
     name: 'DataDog Application Key',
     category: 'paas',
     severity: 'CRITICAL',
-    regex: /\b[a-f0-9]{40}\b/g,
-    entropyThreshold: 4.8,
+    regex: /(?:datadog_app_key|DD_APP_KEY|DATADOG_APP_KEY)\s*[:=]\s*["']([a-f0-9]{40})["']/gi,
+    entropyThreshold: 3.3,
     description: 'DataDog Application key with management privileges.'
   },
   {
@@ -693,8 +695,8 @@ export const BUILTIN_PATTERNS: SecretPattern[] = [
     name: 'Sentry Auth Token',
     category: 'paas',
     severity: 'HIGH',
-    regex: /\b[a-f0-9]{64}\b/g,
-    entropyThreshold: 4.7,
+    regex: /\bsntrys_[a-zA-Z0-9_=]{40,120}\b|(?:sentry_auth_token|SENTRY_AUTH_TOKEN|sentry_token)\s*[:=]\s*["']([a-f0-9]{64})["']/gi,
+    entropyThreshold: 3.4,
     description: 'Sentry error tracking integration token.'
   },
   {
@@ -787,7 +789,7 @@ export const BUILTIN_PATTERNS: SecretPattern[] = [
     category: 'database',
     severity: 'CRITICAL',
     regex: /\b[a-z0-9_-]+\.snowflakecomputing\.com\/[a-z0-9_?&=]+/gi,
-    entropyThreshold: 4.0,
+    entropyThreshold: 4.2,
     description: 'Snowflake Data Warehouse connection URL.'
   },
   {
@@ -896,6 +898,7 @@ export const BUILTIN_PATTERNS: SecretPattern[] = [
     category: 'auth',
     severity: 'CRITICAL',
     regex: /\b00[a-zA-Z0-9_-]{40}\b/g,
+    entropyThreshold: 4.2,
     description: 'Okta Identity Management API token.'
   },
 
@@ -939,7 +942,7 @@ export const BUILTIN_PATTERNS: SecretPattern[] = [
     name: 'Age Encryption Secret Key',
     category: 'private_key',
     severity: 'CRITICAL',
-    regex: /\AGE-SECRET-KEY-1[0-9A-Z]{58}\b/g,
+    regex: /\bAGE-SECRET-KEY-1[0-9A-Z]{58}\b/g,
     description: 'Age file encryption tool secret key.'
   },
   {
@@ -947,7 +950,7 @@ export const BUILTIN_PATTERNS: SecretPattern[] = [
     name: 'WireGuard VPN Private Key',
     category: 'private_key',
     severity: 'CRITICAL',
-    regex: /(?:PrivateKey|wireguard_private_key)\s*=\s*([a-zA-Z0-9\/+=]{44})/gi,
+    regex: /(?:PrivateKey|wireguard_private_key)\s*=\s*["']?([a-zA-Z0-9\/+=]{44})["']?/gi,
     description: 'WireGuard VPN interface private key.'
   },
   {
@@ -956,7 +959,7 @@ export const BUILTIN_PATTERNS: SecretPattern[] = [
     category: 'generic',
     severity: 'MEDIUM',
     regex: /(?:API_KEY|SECRET_KEY|AUTH_TOKEN|PRIVATE_TOKEN|CLIENT_SECRET|ACCESS_TOKEN)\s*[:=]\s*["']([a-zA-Z0-9_\-\.]{16,128})["']/gi,
-    entropyThreshold: 4.0,
+    entropyThreshold: 4.2,
     description: 'Variable assignment to common secret terms matching high entropy threshold.'
   },
   {
@@ -965,6 +968,7 @@ export const BUILTIN_PATTERNS: SecretPattern[] = [
     category: 'auth',
     severity: 'HIGH',
     regex: /["']Authorization["']\s*:\s*["']Bearer\s+([a-zA-Z0-9_\-\.=]{20,})["']/gi,
+    entropyThreshold: 3.8,
     description: 'Hardcoded Bearer authentication header in API request.'
   }
 ];
