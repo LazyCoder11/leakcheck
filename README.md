@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 # leakcheck
+=======
+# Env Leak / Secret Scanner CLI
+>>>>>>> 133442c5cb2872c950254c016ccd464c409dc0c3
 
 > Fast, zero-dependency secret scanner for git pre-commit hooks, CI pipelines, and AI coding agents (`npx @lazycoder11/leakcheck`).
 
@@ -9,7 +13,11 @@
 
 ---
 
+<<<<<<< HEAD
 ## Quick Start
+=======
+##  Quick Start
+>>>>>>> 133442c5cb2872c950254c016ccd464c409dc0c3
 
 Run directly without installing via `npx`:
 
@@ -32,7 +40,11 @@ npx @lazycoder11/leakcheck --install-agent
 
 ---
 
+<<<<<<< HEAD
 ## Why not gitleaks?
+=======
+##  Terminal Output Preview
+>>>>>>> 133442c5cb2872c950254c016ccd464c409dc0c3
 
 - `gitleaks` is a battle-tested Go binary built for deep git-history forensics and broad enterprise compliance.
 - `leakcheck` is a zero-dependency Node/`npx` CLI focused on sub-second pre-commit checks, one-command `--fix` (moving keys to `.env` + `process.env.X`), and native AI-agent guardrails (Claude Code hooks + MCP).
@@ -48,8 +60,13 @@ When an exposed key or secret is detected, `leakcheck` blocks the commit, shows 
   SECURITY ALERT: SECRET LEAK DETECTED
 Found 1 secret/credential violation(s) in staged changes:
 
+<<<<<<< HEAD
 📁 src/config/api.ts
   ● [Line 14] OpenAI Secret Key (ai, CRITICAL)
+=======
+ src/config/api.ts
+  ● [Line 14] OpenAI Secret Key (ai)
+>>>>>>> 133442c5cb2872c950254c016ccd464c409dc0c3
     Description: OpenAI API project or account secret key.
     Hint:        Scoped OpenAI project key — revoke in OpenAI project API keys.
     Detected:    sk-proj****...9821 (Entropy: 2.76)
@@ -64,7 +81,11 @@ How to resolve before committing:
 
 ---
 
+<<<<<<< HEAD
 ## Features
+=======
+##  Features
+>>>>>>> 133442c5cb2872c950254c016ccd464c409dc0c3
 
 - **Sub-Second Staged Scans**: Single-pass `git diff --staged` parsing stays well under 200ms even on large monorepos.
 - **115 Tested Secret Patterns**: Covers Cloud (AWS, GCP, Azure, DigitalOcean, Alibaba, Cloudflare), AI (OpenAI, Anthropic, HuggingFace, Groq, Cohere), Payments (Stripe, PayPal, Square, Razorpay), VCS/Registries (GitHub, GitLab, NPM, PyPI, DockerHub), Messaging (Slack, Discord, Twilio, SendGrid), Databases, and Private Keys/JWTs.
@@ -79,7 +100,11 @@ How to resolve before committing:
 
 ---
 
+<<<<<<< HEAD
 ## CLI Options & Exit Codes
+=======
+##  CLI Options
+>>>>>>> 133442c5cb2872c950254c016ccd464c409dc0c3
 
 ```text
   --staged, -s          Scan git staged changes (default)
@@ -121,6 +146,10 @@ How to resolve before committing:
 
 ---
 
+<<<<<<< HEAD
 ## License
+=======
+##  Package Info
+>>>>>>> 133442c5cb2872c950254c016ccd464c409dc0c3
 
 MIT — see [LICENSE](LICENSE).
