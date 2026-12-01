@@ -5,6 +5,7 @@
 **Fast, zero-dependency secret scanner for git pre-commit hooks, CI, and AI coding agents.**
 
 [![CI](https://github.com/LazyCoder11/leakcheck/actions/workflows/ci.yml/badge.svg)](https://github.com/LazyCoder11/leakcheck/actions/workflows/ci.yml)
+[![npm version](https://img.shields.io/npm/v/@lazycoder11/leakcheck.svg)](https://www.npmjs.com/package/@lazycoder11/leakcheck)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Node >= 18](https://img.shields.io/badge/node-%3E%3D18-brightgreen.svg)](package.json)
 [![Zero Dependencies](https://img.shields.io/badge/dependencies-0-success.svg)](package.json)
