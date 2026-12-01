@@ -1,6 +1,6 @@
 {
   "name": "@lazycoder11/leakcheck",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Fast, zero-dependency secret scanner for git pre-commit hooks, CI, and AI coding agents.",
   "main": "dist/index.js",
   "type": "module",
